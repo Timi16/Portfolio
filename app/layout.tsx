@@ -9,9 +9,9 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 const hand = Caveat({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-hand" })
 
 export const metadata: Metadata = {
-  title: "Timmy · Backend engineer",
+  title: "Timmy · Software engineer",
   description:
-    "Backend engineer in Lagos. CTO of Wheelers. Payments on Stellar, private money on Zcash, and the services underneath them.",
+    "Software engineer in Lagos. CTO of Wheelers. Payments on Stellar, private money on Zcash, and the services underneath them.",
   icons: { icon: "/me.jpg" },
 }
 
