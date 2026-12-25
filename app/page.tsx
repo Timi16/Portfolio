@@ -1,238 +1,29 @@
-"use client"
-
-import { motion } from "framer-motion"
-import Link from "next/link"
-import Image from "next/image"
-import { Linkedin, Github, Calendar, Clock, ArrowRight } from "lucide-react"
+import { Contact } from "@/components/site/contact"
+import { Hero } from "@/components/site/hero"
+import { OffTheClock } from "@/components/site/off-the-clock"
+import { PaperIntro } from "@/components/site/paper-intro"
+import { Projects } from "@/components/site/projects"
+import { Stack } from "@/components/site/stack"
+import { TapeDeck } from "@/components/site/tape-deck"
+import { TopBar } from "@/components/site/top-bar"
+import { Work } from "@/components/site/work"
 
 export default function Home() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.3,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-        damping: 10,
-      },
-    },
-  }
-
-  const blogPosts = [
-    {
-      id: 1,
-      title: "Mounting Amazon EFS on an EC2 Instance in AWS: A Step-by-Step Guide",
-      excerpt:
-        "Amazon Elastic File System (EFS) provides scalable file storage for use with Amazon EC2 instances. In this guide, I'll walk you through the process of creating and mounting an EFS file system on an EC2 instance.",
-      date: "May 15, 2023",
-      readTime: "6 min read",
-      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop",
-      url: "https://sudais.hashnode.dev/mounting-amazon-efs-on-an-ec2-instance-in-aws-a-step-by-step-guide",
-    },
-    {
-      id: 2,
-      title: "Step-by-Step Guide to Creating an IAM User in AWS",
-      excerpt:
-        "AWS Identity and Access Management (IAM) enables you to manage access to AWS services and resources securely. In this guide, I'll walk you through the process of creating an IAM user in AWS.",
-      date: "April 20, 2023",
-      readTime: "5 min read",
-      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2034&auto=format&fit=crop",
-      url: "https://sudais.hashnode.dev/step-by-step-guide-to-creating-an-iam-user-in-aws",
-    },
-    {
-      id: 3,
-      title: "The Role of Excel in Business Intelligence and Data-Driven Decision Making",
-      excerpt:
-        "Microsoft Excel is a powerful tool for data analysis and business intelligence. In this article, I explore how Excel can be used for data-driven decision making in modern organizations.",
-      date: "March 12, 2023",
-      readTime: "7 min read",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
-      url: "https://sudais.hashnode.dev/the-role-of-excel-in-business-intelligence-and-data-driven-decision-making",
-    },
-  ]
-
   return (
-    <div className="min-h-screen bg-[#1a1a1a] text-white flex flex-col">
-      {/* Hero Section */}
-      <motion.section
-        className="min-h-screen flex flex-col justify-center px-4 py-16 md:py-32"
-        initial="hidden"
-        animate="visible"
-        variants={containerVariants}
-      >
-        <div className="container mx-auto">
-          <motion.h1 className="text-5xl md:text-7xl font-bold mb-6" variants={itemVariants}>
-            Oladosu Ibrahim
-          </motion.h1>
-
-          <motion.p className="text-xl md:text-2xl max-w-3xl mb-12" variants={itemVariants}>
-            I am passionate about transforming raw data into meaningful insights, building reliable data infrastructure,
-            and leveraging cloud and DevOps technologies to drive efficient and informed decision-making processes.
-          </motion.p>
-
-          <motion.nav className="flex flex-wrap gap-y-4 gap-x-8 mb-12" variants={itemVariants}>
-            <Link href="/" className="text-white hover:text-gray-300 relative group pb-2">
-              Home
-              <motion.div className="absolute bottom-0 left-0 right-0 h-1 bg-green-500" initial={{ width: "100%" }} />
-            </Link>
-            <Link href="/about" className="text-white hover:text-gray-300 relative group pb-2">
-              About
-              <motion.div className="absolute bottom-0 left-0 right-0 h-1 bg-green-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-            </Link>
-            <Link href="/resume" className="text-white hover:text-gray-300 relative group pb-2">
-              Resume
-              <motion.div className="absolute bottom-0 left-0 right-0 h-1 bg-green-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-            </Link>
-            <Link href="/certificates" className="text-white hover:text-gray-300 relative group pb-2">
-              Certificates
-              <motion.div className="absolute bottom-0 left-0 right-0 h-1 bg-green-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-            </Link>
-            <Link href="/portfolio" className="text-white hover:text-gray-300 relative group pb-2">
-              Portfolio
-              <motion.div className="absolute bottom-0 left-0 right-0 h-1 bg-green-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-            </Link>
-            <Link href="/blog" className="text-white hover:text-gray-300 relative group pb-2">
-              Blog
-              <motion.div className="absolute bottom-0 left-0 right-0 h-1 bg-green-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-            </Link>
-            <Link href="/contact" className="text-white hover:text-gray-300 relative group pb-2">
-              Contact
-              <motion.div className="absolute bottom-0 left-0 right-0 h-1 bg-green-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-            </Link>
-          </motion.nav>
-
-          <motion.div className="flex space-x-4" variants={itemVariants}>
-            <Link
-              href="https://www.linkedin.com/in/ola  variants={itemVariants}>
-            <Link
-              href="
-              https:target="_blank" //www.linkedin.com/in/oladosu-ibrahim/"
-              rel="noopener noreferrer"
-              className="bg-gray-800 p-3 rounded-full hover:bg-gray-700 transition-colors"
-            >
-              <Linkedin size={24} />
-              <span className="sr-only">LinkedIn</span>
-            </Link>
-            <Link
-              href="https://github.com/oladosuibrahim"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-gray-800 p-3 rounded-full hover:bg-gray-700 transition-colors"
-            >
-              <Github size={24} />
-              <span className="sr-only">GitHub</span>
-            </Link>
-          </motion.div>
+    <>
+      <PaperIntro />
+      <main id="page" className="relative overflow-x-clip">
+        <div className="relative mx-auto max-w-[592px] px-5 pt-10 lg:px-0">
+          <TopBar />
+          <Hero />
+          <Work />
+          <Projects />
+          <Stack />
+          <OffTheClock />
+          <TapeDeck />
+          <Contact />
         </div>
-      </motion.section>
-
-      {/* Blog Section */}
-      <motion.section
-        className="py-20 px-4 bg-gray-900"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true, margin: "-100px" }}
-      >
-        <div className="container mx-auto">
-          <div className="flex justify-between items-center mb-12">
-            <div>
-              <motion.div
-                className="uppercase text-gray-400 mb-2"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5 }}
-                viewport={{ once: true }}
-              >
-                LATEST ARTICLES
-              </motion.div>
-              <motion.h2
-                className="text-3xl md:text-4xl font-bold"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                viewport={{ once: true }}
-              >
-                Ibrahim&apos;s Cloud & Data Chronicles
-              </motion.h2>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-            >
-              <Link href="/blog" className="text-green-500 hover:text-green-400 flex items-center font-medium">
-                View All Articles
-                <ArrowRight size={16} className="ml-1" />
-              </Link>
-            </motion.div>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogPosts.map((post, index) => (
-              <motion.article
-                key={post.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true, margin: "-50px" }}
-                whileHover={{ y: -10 }}
-                className="bg-gray-800 rounded-lg overflow-hidden shadow-lg h-full flex flex-col"
-              >
-                <a href={post.url} target="_blank" rel="noopener noreferrer" className="h-full flex flex-col">
-                  <div className="relative h-48 overflow-hidden">
-                    <Image
-                      src={post.image || "/placeholder.svg?height=400&width=600"}
-                      alt={post.title}
-                      fill
-                      className="object-cover transition-transform duration-500 hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                  </div>
-                  <div className="p-6 flex flex-col flex-grow">
-                    <div className="flex items-center text-sm text-gray-400 mb-3 gap-4">
-                      <div className="flex items-center">
-                        <Calendar size={14} className="mr-1" />
-                        {post.date}
-                      </div>
-                      <div className="flex items-center">
-                        <Clock size={14} className="mr-1" />
-                        {post.readTime}
-                      </div>
-                    </div>
-
-                    <h3 className="text-xl font-bold mb-3 hover:text-green-500 transition-colors">{post.title}</h3>
-
-                    <p className="text-gray-300 mb-4 flex-grow">{post.excerpt}</p>
-
-                    <motion.div
-                      className="flex items-center text-green-500 font-medium mt-auto group"
-                      whileHover={{ x: 5 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                    >
-                      Read More
-                      <ArrowRight size={16} className="ml-1 group-hover:translate-x-2 transition-transform" />
-                    </motion.div>
-                  </div>
-                </a>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </motion.section>
-    </div>
+      </main>
+    </>
   )
 }

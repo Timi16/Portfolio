@@ -2,69 +2,123 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 26, 26, 26;
-  --background-end-rgb: 26, 26, 26;
-}
-
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(to bottom, transparent, rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
-}
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 142.1 76.2% 36.3%;
-    --primary-foreground: 355.7 100% 97.3%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 142.1 76.2% 36.3%;
+    --paper: 245 243 238;
+    --ink: 31 27 19;
+    --dim: 106 104 95;
+    --faint: 150 147 137;
+    --line: 220 216 206;
+    --wash: 236 233 225;
+    --flame: 226 78 27;
+    --madrid: 254 190 16;
+
+    /* shadcn tokens, kept for components/ui */
+    --background: 44 22% 95%;
+    --foreground: 40 24% 10%;
+    --card: 44 22% 95%;
+    --card-foreground: 40 24% 10%;
+    --popover: 44 22% 95%;
+    --popover-foreground: 40 24% 10%;
+    --primary: 40 24% 10%;
+    --primary-foreground: 44 22% 95%;
+    --secondary: 43 18% 90%;
+    --secondary-foreground: 40 24% 10%;
+    --muted: 43 18% 90%;
+    --muted-foreground: 50 5% 40%;
+    --accent: 43 18% 90%;
+    --accent-foreground: 40 24% 10%;
+    --destructive: 15 79% 50%;
+    --destructive-foreground: 44 22% 95%;
+    --border: 43 16% 84%;
+    --input: 43 16% 84%;
+    --ring: 40 24% 10%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 142.1 70.6% 45.3%;
-    --primary-foreground: 144.9 80.4% 10%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 142.4 71.8% 29.2%;
+    --paper: 22 21 17;
+    --ink: 237 234 226;
+    --dim: 160 156 145;
+    --faint: 112 109 100;
+    --line: 52 50 43;
+    --wash: 34 33 28;
+    --flame: 245 104 54;
+    --madrid: 254 200 60;
+
+    --background: 48 13% 8%;
+    --foreground: 43 22% 91%;
+    --card: 48 13% 8%;
+    --card-foreground: 43 22% 91%;
+    --popover: 48 13% 8%;
+    --popover-foreground: 43 22% 91%;
+    --primary: 43 22% 91%;
+    --primary-foreground: 48 13% 8%;
+    --secondary: 50 10% 12%;
+    --secondary-foreground: 43 22% 91%;
+    --muted: 50 10% 12%;
+    --muted-foreground: 45 7% 60%;
+    --accent: 50 10% 12%;
+    --accent-foreground: 43 22% 91%;
+    --destructive: 15 85% 55%;
+    --destructive-foreground: 43 22% 91%;
+    --border: 50 10% 16%;
+    --input: 50 10% 16%;
+    --ring: 43 22% 91%;
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: rgb(var(--flame) / 0.2);
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
+@layer components {
+  .link {
+    @apply text-ink underline decoration-line decoration-1 underline-offset-[5px] transition-colors hover:decoration-ink;
   }
-  body {
-    @apply bg-background text-foreground;
+
+  .eyebrow {
+    @apply font-mono text-[11px] lowercase tracking-[0.02em] text-dim;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-1 text-[13px] text-ink/85 transition-colors hover:bg-wash;
+  }
+
+  .sticker {
+    @apply select-none rounded-[10px] bg-white shadow-[0_1px_1px_rgba(0,0,0,0.16),0_8px_14px_-6px_rgba(0,0,0,0.35)] ring-[3px] ring-white;
+  }
+
+  .dark .sticker {
+    @apply bg-[#2a2924] ring-[#2a2924];
+  }
+
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
