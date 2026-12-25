@@ -147,10 +147,10 @@ export function Hero() {
         className="mt-7 space-y-4 text-dim"
       >
         <p className="max-w-[58ch] text-pretty">
-          Software engineer, five years in, and mobile when the job needs it. Most of what I build moves money: ride payments that settle
-          on-chain, Soroban smart contracts in Rust, and services that check every payment against the ledger before
-          they count it. Mostly TypeScript and Rust. I like owning a problem from the first sketch to the day it is
-          quietly doing its job in production.
+          Software engineer, five years in. So far that has been a ride-hailing app I built end to end on my own,
+          payment systems on Stellar and developer tools for Zcash, mostly in TypeScript and Rust. I write the
+          backend and the mobile apps, and I care most about the part nobody sees: money landing where it should,
+          every single time.
         </p>
         <p className="max-w-[58ch] text-pretty">
           Lately that has meant{" "}
