@@ -1,7 +1,7 @@
-// Everything on the page that is about Timi lives here.
+// Everything on the page that is about Timmy lives here.
 
 export const me = {
-  name: "Timi",
+  name: "Timmy",
   title: "Backend engineer",
   city: "Lagos",
   timezone: "Africa/Lagos",

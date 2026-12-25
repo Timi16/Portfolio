@@ -6,7 +6,7 @@ import { me } from "@/lib/content"
 import { Bolt } from "./top-bar"
 import { Wave } from "./section"
 
-const words = ["I’m", "a", "software", "engineer", "who", "loves", "building"]
+const words = ["I’m", "Timmy,", "and", "I", "love", "building"]
 const tail = ["and", "learning", "about", "new", "problems."]
 
 function HelloArrow() {
